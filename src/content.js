@@ -14,9 +14,14 @@ export const profile = {
   portrait: "/images/xing-liu-portrait-winter-2026.jpg",
   cv: "/CV_Xing_Liu_2026.pdf",
   researchSummary:
-    "My research focuses on eye tracking and gaze interaction in augmented and virtual reality. My broader interests include computer graphics, simulation, and animation.",
-  backgroundBio:
-    "Previously, I was a research assistant at Zhejiang University. I received my M.S. from the National University of Defense Technology and my B.S. from Nanjing University of Aeronautics and Astronautics.",
+    "My research focuses on eye tracking and gaze interaction in augmented and virtual reality. I am currently investigating how gaze update rate and task demands affect interaction in XR. My broader interests include computer graphics, simulation, and animation.",
+  backgroundBio: [
+    { text: "Previously, I was a research assistant in the " },
+    { text: "Visual Analytics and Intelligence (VAI) group", href: "https://zjuvai.cn/" },
+    { text: " at Zhejiang University, working with " },
+    { text: "Prof. Wei Chen", href: "https://zjuvai.cn/authors/weichen/" },
+    { text: ". I received my M.S. from the National University of Defense Technology and my B.S. from Nanjing University of Aeronautics and Astronautics." },
+  ],
   collaborationNote: "I welcome discussions and potential collaborations.",
   links: [
     { label: "Email", href: "mailto:xing.liu@tugraz.at" },
@@ -117,8 +122,9 @@ export const publications = [
     venue: "Visual Informatics, 2026, Article 100353 · In press · Journal Pre-proof",
     publicationStatus: "In press",
     doi: "10.1016/j.visinf.2026.100353",
-    href: "https://www.sciencedirect.com/science/article/pii/S2468502X26000495",
+    href: "https://doi.org/10.1016/j.visinf.2026.100353",
     linkLabel: "DOI",
+    publisherHref: "https://www.sciencedirect.com/science/article/pii/S2468502X26000495",
     tags: ["3D Reconstruction", "Computational Imaging", "Cultural Heritage"],
     summary:
       "A low-cost structured-light 3D scanning system for traditional Chinese paintings, built from off-the-shelf hardware to recover high-resolution surface normals and detailed 3D surface models.",
@@ -182,9 +188,9 @@ export const publications = [
       "A. Plopski": "https://ivc.tugraz.at/people/alexander-plopski/",
     },
     venue: "GEMINI 2026 at ISMAR 2026 · October 2026",
-    publicationStatus: "Accepted · Paper coming soon",
-    href: "https://sites.google.com/view/gemini-2026/home",
-    linkLabel: "Workshop",
+    publicationStatus: "Accepted · Workshop position paper",
+    href: "https://www.ieeeismar.net/2026/workshops/",
+    linkLabel: "ISMAR workshops",
     tags: ["Gaze Prediction", "Sparse Gaze", "Extended Reality"],
     summary:
       "A position paper that formulates causal gaze upsampling: producing a target-rate gaze stream in real time from sparse measured gaze anchors and target-rate headset motion.",
@@ -217,7 +223,7 @@ export const publications = [
     // Accepted manuscript: Abstract and captions of Figures 1–2, copied verbatim.
     abstractSource: "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-60114-x",
     venueLabel: "Frontiers of Computer Science",
-    year: "2026",
+    year: "2027",
     short: "AR",
     image: "/images/publications/artivision.png",
     title:
@@ -229,8 +235,8 @@ export const publications = [
       "K.-K. Wong": "https://kamkwai.com/",
       "W. Chen": "https://zjuvai.cn/authors/weichen/",
     },
-    venue: "Frontiers of Computer Science, 2026 · In press · Accepted manuscript (Just Accepted)",
-    publicationStatus: "In press",
+    venue: "Frontiers of Computer Science, 2027, 21(9), Article 2109709 · Published online 24 April 2026",
+    publicationStatus: "21(9), Article 2109709 · Published online 24 April 2026",
     doi: "10.1007/s11704-026-60114-x",
     href: "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-60114-x",
     linkLabel: "DOI",

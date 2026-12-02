@@ -169,7 +169,7 @@ function HomePage() {
               </span>
             </h1>
             <p className="bio">
-              I’m a first-year Ph.D. student at TU Graz, supervised by{" "}
+              I’m a Ph.D. student at TU Graz, supervised by{" "}
               {profile.supervisors.map((supervisor, index) => (
                 <React.Fragment key={supervisor.name}>
                   {index > 0 && " and "}
@@ -177,7 +177,13 @@ function HomePage() {
                     {supervisor.name}<ExternalMark />
                   </a>
                 </React.Fragment>
-              ))}. {profile.backgroundBio}
+              ))}. {profile.backgroundBio.map((part, index) => (
+                part.href ? (
+                  <a className="supervisor-link" href={part.href} target="_blank" rel="noreferrer" key={index}>
+                    {part.text}<ExternalMark />
+                  </a>
+                ) : <React.Fragment key={index}>{part.text}</React.Fragment>
+              ))}
             </p>
             <p className="bio" id="research">{profile.researchSummary}</p>
             <p className="bio">
@@ -236,6 +242,12 @@ function HomePage() {
                       <ExternalLink aria-hidden="true" size={15} strokeWidth={1.7} />
                       {publication.linkLabel ?? "DOI"}
                     </a>
+                    {publication.publisherHref && (
+                      <a href={publication.publisherHref} target="_blank" rel="noreferrer">
+                        <ExternalLink aria-hidden="true" size={15} strokeWidth={1.7} />
+                        Publisher
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -451,6 +463,11 @@ function PublicationPage({ publication }) {
               ) : externalUrl && (
                 <a href={externalUrl} target="_blank" rel="noreferrer">
                   {publication.linkLabel ?? "Website"} <ExternalMark />
+                </a>
+              )}
+              {publication.publisherHref && (
+                <a href={publication.publisherHref} target="_blank" rel="noreferrer">
+                  Publisher <ExternalMark />
                 </a>
               )}
             </div>
