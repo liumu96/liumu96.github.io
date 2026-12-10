@@ -404,6 +404,10 @@ function CvPage() {
     <>
       <Header />
       <main className="page-width cv-page" id="top">
+        <div className="project-actions cv-actions" aria-label="CV actions">
+          <a href={profile.cv} target="_blank" rel="noreferrer">Open PDF <ExternalMark /></a>
+          <a href={profile.cv} download>Download PDF <FileText aria-hidden="true" size={14} /></a>
+        </div>
         <section className="cv-viewer-shell" aria-label="CV preview">
           <iframe
             className="cv-viewer"

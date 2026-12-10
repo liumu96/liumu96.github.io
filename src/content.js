@@ -12,13 +12,13 @@ export const profile = {
   email: "xing.liu@tugraz.at",
   orcid: "0009-0002-0065-2693",
   portrait: "/images/xing-liu-portrait-winter-2026.jpg",
-  cv: "/CV_Xing_Liu_2026.pdf",
+  cv: "/CV_Xing_Liu_2026-12-10.pdf",
   researchSummary:
-    "My research focuses on eye tracking and gaze interaction in augmented and virtual reality. I am currently investigating how gaze update rate and task demands affect interaction in XR. My broader interests include computer graphics, simulation, and animation.",
+    "My research focuses on eye tracking, gaze prediction, and gaze-based interaction in augmented and virtual reality. I am currently investigating how gaze update rate and task demands affect interaction in XR. My broader interests include computer graphics, simulation, and animation.",
   backgroundBio: [
     { text: "Previously, I was a research assistant in the " },
     { text: "Visual Analytics and Intelligence (VAI) group", href: "https://zjuvai.cn/" },
-    { text: " at Zhejiang University, working with " },
+    { text: " at Zhejiang University, under the supervision of " },
     { text: "Prof. Wei Chen", href: "https://zjuvai.cn/authors/weichen/" },
     { text: ". I received my M.S. from the National University of Defense Technology and my B.S. from Nanjing University of Aeronautics and Astronautics." },
   ],
@@ -66,13 +66,6 @@ export const education = [
 
 export const positions = [
   {
-    period: "2025.06–Present",
-    role: "Ph.D. student",
-    institution: "Institute of Visual Computing, TU Graz",
-    href: "https://ivc.tugraz.at/",
-    location: "Graz, Austria",
-  },
-  {
     period: "2024.06–2025.05",
     role: "Research Assistant",
     institution: "Visual Analytics and Intelligence Group, Zhejiang University",
@@ -103,6 +96,50 @@ export const positions = [
 export const news = [];
 
 export const publications = [
+  // Completed work follows online-publication dates (workshop uses its event date),
+  // rather than ARtiVision's later assigned issue year.
+  {
+    slug: "causal-gaze-upsampling",
+    projectPageAvailable: false,
+    venueLabel: "GEMINI · ISMAR Workshop",
+    year: "2026",
+    short: "CG",
+    image: "/images/publications/causal-gaze-upsampling.png",
+    title: "Causal Gaze Upsampling from Sparse Gaze Observations for XR",
+    authors: "X. Liu and A. Plopski",
+    authorLinks: {
+      "A. Plopski": "https://ivc.tugraz.at/people/alexander-plopski/",
+    },
+    venue: "GEMINI 2026 at ISMAR 2026 · October 2026",
+    publicationStatus: "Workshop position paper",
+    href: "https://www.ieeeismar.net/2026/workshops/",
+    linkLabel: "ISMAR workshops",
+    tags: ["Gaze Prediction", "Sparse Gaze", "Extended Reality"],
+    summary:
+      "A position paper that formulates causal gaze upsampling: producing a target-rate gaze stream in real time from sparse measured gaze anchors and target-rate headset motion.",
+    abstract: [
+      "Gaze provides important information for foveated rendering, gaze-based interaction, and user-behavior analysis in extended reality (XR). High-frequency gaze sampling is desirable for interaction and for detecting fixations and saccades, but power constraints on mobile devices may prevent eye gaze from being available at the desired rate.",
+      "We propose causal gaze upsampling: producing a target-rate gaze stream in real time from sparse gaze observations. Measured gaze samples are available only at anchor frames, while headset motion remains synchronized with the target timeline. At each target frame, either a measured anchor or a causal prediction updates the history. After an anchor arrives, retrospective imputation can revise stored predictions without changing already emitted outputs. The paper discusses how this formulation relates to existing gaze-prediction approaches and what it implies for XR applications.",
+    ],
+    researchDetails: [
+      { label: "Input", text: "Sparse measured gaze anchors together with headset motion that remains available at the target output rate." },
+      { label: "Online rule", text: "At non-anchor frames, the system predicts only the current gaze sample from past gaze history and currently available head motion." },
+      { label: "Scope", text: "This position paper defines the causal problem setting and its open research questions; it does not yet claim a completed benchmark or deployed model." },
+    ],
+    figures: [
+      {
+        src: "/images/publications/causal-gaze-upsampling.png",
+        alt: "Conceptual pipeline for causal gaze upsampling from sparse gaze anchors and target-rate head motion",
+        caption: "Conceptual formulation: sparse measured anchors and target-rate headset motion support causal single-step prediction on the target timeline.",
+      },
+    ],
+    highlights: [
+      "Defines a causal, single-step prediction setting without access to future gaze anchors.",
+      "Uses measured anchors to correct online history while predictions fill the intermediate target frames.",
+      "Separates emitted causal predictions from optional retrospective imputation of stored history.",
+      "Identifies open questions around rollout error, irregular anchors, temporal stability, and power trade-offs.",
+    ],
+  },
   {
     slug: "danqingscan",
     originalContentOnly: true,
@@ -119,8 +156,8 @@ export const publications = [
       "W. Zhang": "https://zwstart.github.io/",
       "W. Chen": "https://zjuvai.cn/authors/weichen/",
     },
-    venue: "Visual Informatics, 2026, Article 100353 · In press · Journal Pre-proof",
-    publicationStatus: "In press",
+    venue: "Visual Informatics, Article 100353, 2026",
+    publicationStatus: "Article 100353",
     doi: "10.1016/j.visinf.2026.100353",
     href: "https://doi.org/10.1016/j.visinf.2026.100353",
     linkLabel: "DOI",
@@ -176,48 +213,6 @@ export const publications = [
     ],
   },
   {
-    slug: "causal-gaze-upsampling",
-    projectPageAvailable: false,
-    venueLabel: "GEMINI · ISMAR Workshop",
-    year: "2026",
-    short: "CG",
-    image: "/images/publications/causal-gaze-upsampling.png",
-    title: "Causal Gaze Upsampling from Sparse Gaze Observations for XR",
-    authors: "X. Liu and A. Plopski",
-    authorLinks: {
-      "A. Plopski": "https://ivc.tugraz.at/people/alexander-plopski/",
-    },
-    venue: "GEMINI 2026 at ISMAR 2026 · October 2026",
-    publicationStatus: "Accepted · Workshop position paper",
-    href: "https://www.ieeeismar.net/2026/workshops/",
-    linkLabel: "ISMAR workshops",
-    tags: ["Gaze Prediction", "Sparse Gaze", "Extended Reality"],
-    summary:
-      "A position paper that formulates causal gaze upsampling: producing a target-rate gaze stream in real time from sparse measured gaze anchors and target-rate headset motion.",
-    abstract: [
-      "Gaze provides important information for foveated rendering, gaze-based interaction, and user-behavior analysis in extended reality (XR). High-frequency gaze sampling is desirable for interaction and for detecting fixations and saccades, but power constraints on mobile devices may prevent eye gaze from being available at the desired rate.",
-      "We propose causal gaze upsampling: producing a target-rate gaze stream in real time from sparse gaze observations. Measured gaze samples are available only at anchor frames, while headset motion remains synchronized with the target timeline. At each target frame, either a measured anchor or a causal prediction updates the history. After an anchor arrives, retrospective imputation can revise stored predictions without changing already emitted outputs. The paper discusses how this formulation relates to existing gaze-prediction approaches and what it implies for XR applications.",
-    ],
-    researchDetails: [
-      { label: "Input", text: "Sparse measured gaze anchors together with headset motion that remains available at the target output rate." },
-      { label: "Online rule", text: "At non-anchor frames, the system predicts only the current gaze sample from past gaze history and currently available head motion." },
-      { label: "Scope", text: "This position paper defines the causal problem setting and its open research questions; it does not yet claim a completed benchmark or deployed model." },
-    ],
-    figures: [
-      {
-        src: "/images/publications/causal-gaze-upsampling.png",
-        alt: "Conceptual pipeline for causal gaze upsampling from sparse gaze anchors and target-rate head motion",
-        caption: "Conceptual formulation: sparse measured anchors and target-rate headset motion support causal single-step prediction on the target timeline.",
-      },
-    ],
-    highlights: [
-      "Defines a causal, single-step prediction setting without access to future gaze anchors.",
-      "Uses measured anchors to correct online history while predictions fill the intermediate target frames.",
-      "Separates emitted causal predictions from optional retrospective imputation of stored history.",
-      "Identifies open questions around rollout error, irregular anchors, temporal stability, and power trade-offs.",
-    ],
-  },
-  {
     slug: "artivision",
     originalContentOnly: true,
     // Accepted manuscript: Abstract and captions of Figures 1–2, copied verbatim.
@@ -235,11 +230,11 @@ export const publications = [
       "K.-K. Wong": "https://kamkwai.com/",
       "W. Chen": "https://zjuvai.cn/authors/weichen/",
     },
-    venue: "Frontiers of Computer Science, 2027, 21(9), Article 2109709 · Published online 24 April 2026",
-    publicationStatus: "21(9), Article 2109709 · Published online 24 April 2026",
+    venue: "Frontiers of Computer Science, 21(9), Article 2109709, 2027",
+    publicationStatus: "21(9), Article 2109709",
     doi: "10.1007/s11704-026-60114-x",
     href: "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-60114-x",
-    linkLabel: "DOI",
+    linkLabel: "Publisher",
     tags: ["Augmented Reality", "Gaze Interaction", "Cultural Heritage"],
     summary:
       "A gaze-guided augmented reality framework that connects curatorial knowledge with personalized, interactive artifact interpretation in museums.",
@@ -300,10 +295,10 @@ export const publications = [
     image: "/images/publications/vifeed.png",
     title:
       "ViFeed: Promoting Slow Eating and Food Awareness through Strategic Video Manipulation during Screen-Based Dining",
-    authors: "Y. Chen, F. Fang-Yi Tan, Z. Wang, X. Liu, J. Zhang, Y. Huang, S. Zhao, and C. C. Yen",
+    authors: "Y. Chen, F. F.-Y. Tan, Z. Wang, X. Liu, J. Zhang, Y. Huang, S. Zhao, and C. C. Yen",
     authorLinks: {
       "Y. Chen": "https://www.polyu.edu.hk/sd/people/academic-staff/chen-yang/",
-      "F. Fang-Yi Tan": "https://feliciatan.co/",
+      "F. F.-Y. Tan": "https://feliciatan.co/",
       "Z. Wang": "https://sg.linkedin.com/in/zhuoyu-wang-391b29248",
       "J. Zhang": "https://sg.linkedin.com/in/jiayi-georgia-zhang-167122165",
       "Y. Huang": "https://ischool.illinois.edu/people/yun-huang",

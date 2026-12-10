@@ -504,6 +504,7 @@ a.publication-title-link:hover { color: var(--accent); }
 .render-card figcaption strong { font-size: 0.9rem; }
 
 .cv-page { padding-top: 18px; padding-bottom: 24px; }
+.project-actions.cv-actions { margin: 0 0 16px; }
 .cv-viewer-shell { overflow: hidden; border: 1px solid var(--card-border); border-radius: 20px; background: #d9dde0; box-shadow: var(--card-shadow); }
 .cv-viewer { display: block; width: 100%; height: calc(100vh - 104px); min-height: 720px; border: 0; }
 
