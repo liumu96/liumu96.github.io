@@ -14,7 +14,7 @@ export const profile = {
   portrait: "/images/xing-liu-portrait-winter-2026.jpg",
   cv: "/CV_Xing_Liu_2026-12-10.pdf",
   researchSummary:
-    "My research focuses on eye tracking, gaze prediction, and gaze-based interaction in augmented and virtual reality. I am currently investigating how gaze update rate and task demands affect interaction in XR. My broader interests include computer graphics, simulation, and animation.",
+    "My research focuses on eye tracking, gaze prediction, and gaze-based interaction in augmented and virtual reality. My broader interests include computer graphics, simulation, and animation.",
   backgroundBio: [
     { text: "Previously, I was a research assistant in the " },
     { text: "Visual Analytics and Intelligence (VAI) group", href: "https://zjuvai.cn/" },
