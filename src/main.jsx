@@ -30,6 +30,7 @@ import {
   publications,
 } from "./content";
 import "./styles.css";
+import CvPreview from "./CvPreview";
 
 const navigation = [
   ["Publications", "/#publications"],
@@ -395,26 +396,18 @@ function CvPage() {
     document.title = `${profile.name} - Curriculum Vitae`;
   }, []);
 
-  const publicCvUrl = new URL(profile.cv, window.location.origin).href;
-  const googlePreviewUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(publicCvUrl)}`;
-  const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-  const previewUrl = isLocalPreview ? `${profile.cv}#view=FitH&toolbar=1` : googlePreviewUrl;
-
   return (
     <>
       <Header />
       <main className="page-width cv-page" id="top">
-        <div className="project-actions cv-actions" aria-label="CV actions">
-          <a href={profile.cv} target="_blank" rel="noreferrer">Open PDF <ExternalMark /></a>
-          <a href={profile.cv} download>Download PDF <FileText aria-hidden="true" size={14} /></a>
+        <div className="cv-heading">
+          <div><p className="cv-eyebrow">{profile.name}</p><h1>Curriculum Vitae</h1></div>
+          <div className="project-actions cv-actions" aria-label="CV actions">
+            <a className="project-primary-link" href={profile.cv} download>Download PDF <FileText aria-hidden="true" size={16} /></a>
+            <a href={profile.cv} target="_blank" rel="noreferrer">Open PDF <ExternalMark /></a>
+          </div>
         </div>
-        <section className="cv-viewer-shell" aria-label="CV preview">
-          <iframe
-            className="cv-viewer"
-            src={previewUrl}
-            title={`${profile.name} curriculum vitae`}
-          />
-        </section>
+        <CvPreview url={profile.cv} />
       </main>
     </>
   );
